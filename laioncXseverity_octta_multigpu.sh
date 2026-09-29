@@ -13,6 +13,8 @@ TEMP_CFG_DIR="${TEMP_CFG_DIR:-./cfgs/__temp_laion_runtime}"
 NUM_ID_SAMPLES="${NUM_ID_SAMPLES:-5000}"
 NUM_OOD_SAMPLES="${NUM_OOD_SAMPLES:-5000}"
 BATCH_SIZE="${BATCH_SIZE:-64}"
+DOCO_BETA="${DOCO_BETA:-0.5}"
+DOCO_PROMPT_NUM="${DOCO_PROMPT_NUM:-8}"
 
 SEVERITIES=(
     1
@@ -46,6 +48,17 @@ OOD_DATASETS=(
     "ninco_ood_classes"
     "ssb-hard"
 )
+
+# Example for Table 2 Places.-L on two GPUs:
+#   SEVERITIES_OVERRIDE=3 OOD_DATASETS_OVERRIDE=places365 \
+#     bash laioncXseverity_octta_multigpu.sh 0:doco 1:source
+if [ -n "${SEVERITIES_OVERRIDE:-}" ]; then
+    IFS=',' read -r -a SEVERITIES <<< "$SEVERITIES_OVERRIDE"
+fi
+if [ -n "${OOD_DATASETS_OVERRIDE:-}" ]; then
+    IFS=',' read -r -a OOD_DATASETS <<< "$OOD_DATASETS_OVERRIDE"
+fi
+
 
 ORDER_CONTENTS='
   TYPE:
@@ -168,8 +181,8 @@ run_gpu_lane() {
                     CORRUPTION.NUM_OOD_SAMPLES "$NUM_OOD_SAMPLES" \
                     CORRUPTION.NUM_EX "$NUM_ID_SAMPLES" \
                     TEST.BATCH_SIZE "$BATCH_SIZE" \
-                    OPTIM.DOCO_BETA 0.0 \
-                    OPTIM.DOCO_PROMPT_NUM 9 \
+                    OPTIM.DOCO_BETA "$DOCO_BETA" \
+                    OPTIM.DOCO_PROMPT_NUM "$DOCO_PROMPT_NUM" \
                     SAVE_DIR "$run_save_dir"
                 then
                     rm -f "$temp_config_file"

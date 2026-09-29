@@ -3,7 +3,7 @@
 
 # Back to Source: Open-Set Continual Test-Time Adaptation via Domain Compensation
 
-[![arXiv](https://img.shields.io/badge/arXiv-2604.21772-b31b1b.svg)](https://arxiv.org/abs/2604.21772) [![Published in](https://img.shields.io/badge/Published%20in-CVPR%202026-blue.svg)](https://cvpr.thecvf.com/)
+[![arXiv](https://img.shields.io/badge/arXiv-2604.21772-b31b1b.svg)](https://arxiv.org/abs/2604.21772) [![Published in](https://img.shields.io/badge/Published%20in-CVPR%202026-blue.svg)](https://cvpr.thecvf.com/) [![CVF Paper](https://img.shields.io/badge/CVF-Official%20Paper-0057B8.svg)](https://openaccess.thecvf.com/content/CVPR2026/html/Yang_Back_to_Source_Open-Set_Continual_Test-Time_Adaptation_via_Domain_Compensation_CVPR_2026_paper.html) [![Hugging Face Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Dataset-FFD21E.svg)](https://huggingface.co/datasets/ekyleyang/DOCO-LAION-C)
 
 **Authors:** Yingkai Yang, Chaoqi Chen, Hui Huang
 
@@ -23,6 +23,7 @@
 
 ## 🔥Key Features
 
+- **[NEW] Released ImageNet-L/OOD-L Benchmark Data.** We publicly release the exact severity 1 and 3 `ImageNet-LAION-5K`, `Places365-L-6k`, `Textures-L-6k`, `iNaturalist-L-6k`, `SUN-L-6k`, `NINCO_OOD_classes-L-6k`, and `SSB-Hard-L-6k` artifacts used in our LAION-C experiments on [Hugging Face](https://huggingface.co/datasets/ekyleyang/DOCO-LAION-C).
 - **Comprehensive Evaluation.** We propose an OCTTA evaluation framework that supports 10+ CTTA and OSTTA baselines.
 - **Extensible Corruption Pipeline.** We organize synthetic corruption generation pipelines for ImageNet-C and LAION-C, which can be extended to build corrupted versions of additional datasets.
 - **Multiple OOD Scoring Functions.** We support multiple OOD scores as measures of distributional abnormality, including MLS, MSP, Entropy, and Energy.

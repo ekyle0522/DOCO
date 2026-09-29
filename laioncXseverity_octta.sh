@@ -5,12 +5,15 @@ trap 'echo "Error at line $LINENO: $BASH_COMMAND"; exit 1' ERR
 
 export HF_HUB_OFFLINE=1
 
-CONDA_ENV_NAME="doco"
-CUDA_DEVICE_ID="3"
+CONDA_ENV_NAME="${CONDA_ENV_NAME:-doco}"
+CUDA_DEVICE_ID="${CUDA_DEVICE_ID:-3}"
 
 DATA_DIR="${DATA_ROOT:-/mnt/d/stamp_lib/datasets}"
-SAVE_DIR_BASE="../output_laionc"
+SAVE_DIR_BASE="${SAVE_DIR_BASE:-../output_laionc}"
 TEMP_CFG_DIR="./cfgs/__temp_laion_runtime"
+
+DOCO_BETA="${DOCO_BETA:-0.5}"
+DOCO_PROMPT_NUM="${DOCO_PROMPT_NUM:-8}"
 
 NUM_ID_SAMPLES=5000
 NUM_OOD_SAMPLES=5000
@@ -46,6 +49,19 @@ OOD_DATASETS=(
     "ssb-hard"
     
 )
+
+# Example for Table 2 Places.-L: SEVERITIES_OVERRIDE=3 \
+#   METHODS_OVERRIDE=source,doco OOD_DATASETS_OVERRIDE=places365 bash laioncXseverity_octta.sh
+if [ -n "${SEVERITIES_OVERRIDE:-}" ]; then
+    IFS=',' read -r -a SEVERITIES <<< "$SEVERITIES_OVERRIDE"
+fi
+if [ -n "${METHODS_OVERRIDE:-}" ]; then
+    IFS=',' read -r -a METHODS <<< "$METHODS_OVERRIDE"
+fi
+if [ -n "${OOD_DATASETS_OVERRIDE:-}" ]; then
+    IFS=',' read -r -a OOD_DATASETS <<< "$OOD_DATASETS_OVERRIDE"
+fi
+
 
 ORDER_CONTENTS='
   TYPE:
@@ -128,8 +144,8 @@ EOM
                 CORRUPTION.NUM_OOD_SAMPLES "$NUM_OOD_SAMPLES" \
                 CORRUPTION.NUM_EX "$NUM_ID_SAMPLES" \
                 TEST.BATCH_SIZE "$BATCH_SIZE" \
-                OPTIM.DOCO_BETA 0.0 \
-                OPTIM.DOCO_PROMPT_NUM 9 \
+                OPTIM.DOCO_BETA "$DOCO_BETA" \
+                OPTIM.DOCO_PROMPT_NUM "$DOCO_PROMPT_NUM" \
                 SAVE_DIR "$RUN_SAVE_DIR"
 
             rm -f "$TEMP_CONFIG_FILE"
